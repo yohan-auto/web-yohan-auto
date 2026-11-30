@@ -28,6 +28,9 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->brandName('Yohan Auto')
+            ->brandLogo(asset('images/logo-yohan-auto.png'))
+            ->brandLogoHeight('40px')
             ->colors([
                 'primary' => Color::Amber,
             ])

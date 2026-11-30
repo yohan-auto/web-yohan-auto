@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Filament\Resources\Brands\Schemas;
+
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Textarea;
+use Filament\Schemas\Schema;
+
+class BrandForm
+{
+    public static function configure(Schema $schema): Schema
+    {
+        return $schema
+            ->components([
+                TextInput::make('nama_merek')
+                    ->label('Nama Merek')
+                    ->placeholder('Contoh: Toyota')
+                    ->required(),
+
+                Textarea::make('deskripsi')
+                    ->label('Deskripsi')
+                    ->placeholder('Masukkan deskripsi merek mobil')
+                    ->rows(3)
+                    ->columnSpanFull(),
+            ]);
+    }
+}
