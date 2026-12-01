@@ -30,4 +30,9 @@ class Mobil extends Model
     {
         return $this->hasMany(MobilImage::class);
     }
+
+    public function penjualans(): HasMany
+    {
+        return $this->hasMany(Penjualan::class);
+    }
 }
