@@ -50,6 +50,11 @@ class PenjualansTable
                 TextColumn::make('metode_pembayaran')
                     ->label('Pembayaran')
                     ->badge()
+                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                        'tunai' => 'Tunai',
+                        'cicilan' => 'Kredit',
+                        default => $state,
+                    })
                     ->color(fn (string $state): string => match ($state) {
                         'tunai' => 'success',
                         'cicilan' => 'info',
@@ -58,6 +63,12 @@ class PenjualansTable
 
                 TextColumn::make('status')
                     ->label('Status')
+                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                        'menunggu' => 'Belum Lunas',
+                        'lunas' => 'Lunas',
+                        'dibatalkan' => 'Dibatalkan',
+                        default => $state,
+                    })
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
                         'menunggu' => 'warning',

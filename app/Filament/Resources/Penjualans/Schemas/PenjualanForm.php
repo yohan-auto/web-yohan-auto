@@ -3,11 +3,14 @@
 namespace App\Filament\Resources\Penjualans\Schemas;
 
 use App\Models\Booking;
+use App\Models\Mobil;
+use App\Models\Penjualan;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
+use Illuminate\Database\Eloquent\Builder;
 
 class PenjualanForm
 {
@@ -24,7 +27,29 @@ class PenjualanForm
 
                 Select::make('mobil_id')
                     ->label('Mobil Terjual')
-                    ->relationship('mobil', 'nama_mobil')
+                    ->relationship(
+                        name: 'mobil',
+                        titleAttribute: 'nama_mobil',
+                        modifyQueryUsing: function (
+                            Builder $query,
+                            ?Penjualan $record
+                        ) {
+                            $query
+                                ->where(function (Builder $query) use ($record) {
+                                    $query->whereDoesntHave('penjualans');
+
+                                    if ($record) {
+                                        $query->orWhereKey($record->mobil_id);
+                                    }
+                                })
+                                ->with('brand');
+                        }
+                    )
+                    ->getOptionLabelFromRecordUsing(
+                        fn (Mobil $record): string =>
+                            ($record->brand?->nama_merek ?? 'Tanpa Merek')
+                            . ' - ' . $record->nama_mobil
+                    )
                     ->searchable()
                     ->preload()
                     ->required(),
