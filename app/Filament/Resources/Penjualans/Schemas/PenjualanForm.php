@@ -9,6 +9,7 @@ use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -52,6 +53,12 @@ class PenjualanForm
                     )
                     ->searchable()
                     ->preload()
+                    ->live()
+                    ->afterStateUpdated(function ($state, Set $set) {
+                        $mobil = Mobil::find($state);
+
+                        $set('total_harga', $mobil?->harga);
+                    })
                     ->required(),
 
                 Select::make('booking_id')
@@ -73,20 +80,21 @@ class PenjualanForm
                     ->label('Total Harga')
                     ->numeric()
                     ->prefix('Rp')
+                    ->readOnly()
                     ->required(),
 
                 Select::make('metode_pembayaran')
                     ->label('Metode Pembayaran')
                     ->options([
                         'tunai' => 'Tunai',
-                        'cicilan' => 'Cicilan',
+                        'cicilan' => 'Kredit',
                     ])
                     ->required(),
 
                 Select::make('status')
                     ->label('Status Penjualan')
                     ->options([
-                        'menunggu' => 'Menunggu',
+                        'menunggu' => 'Belum Lunas',
                         'lunas' => 'Lunas',
                         'dibatalkan' => 'Dibatalkan',
                     ])
