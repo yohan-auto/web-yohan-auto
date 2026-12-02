@@ -50,6 +50,12 @@ class PenjualanForm
                         fn (Mobil $record): string =>
                             ($record->brand?->nama_merek ?? 'Tanpa Merek')
                             . ' - ' . $record->nama_mobil
+                            . ' - Rp' . number_format(
+                                (float) $record->harga,
+                                0,
+                                ',',
+                                '.'
+                            )
                     )
                     ->searchable()
                     ->preload()
