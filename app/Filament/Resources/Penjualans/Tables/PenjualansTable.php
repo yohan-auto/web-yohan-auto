@@ -5,8 +5,11 @@ namespace App\Filament\Resources\Penjualans\Tables;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\DatePicker;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class PenjualansTable
 {
@@ -84,7 +87,28 @@ class PenjualansTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                Filter::make('tanggal_penjualan')
+                    ->label('Filter Periode Penjualan')
+                    ->schema([
+                        DatePicker::make('dari_tanggal')
+                            ->label('Dari Tanggal'),
+
+                        DatePicker::make('sampai_tanggal')
+                            ->label('Sampai Tanggal'),
+                    ])
+                    ->query(function (Builder $query, array $data): Builder {
+                        return $query
+                            ->when(
+                                $data['dari_tanggal'] ?? null,
+                                fn (Builder $query, $date) =>
+                                    $query->whereDate('tanggal_penjualan', '>=', $date)
+                            )
+                            ->when(
+                                $data['sampai_tanggal'] ?? null,
+                                fn (Builder $query, $date) =>
+                                    $query->whereDate('tanggal_penjualan', '<=', $date)
+                            );
+                    }),
             ])
             ->recordActions([
                 EditAction::make(),

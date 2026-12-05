@@ -8,4 +8,13 @@ use Filament\Resources\Pages\CreateRecord;
 class CreatePenjualan extends CreateRecord
 {
     protected static string $resource = PenjualanResource::class;
+
+    protected function afterCreate(): void
+    {
+        if ($this->record->status === 'lunas') {
+            $this->record->mobil()->update([
+                'status' => 'terjual',
+            ]);
+        }
+    }
 }

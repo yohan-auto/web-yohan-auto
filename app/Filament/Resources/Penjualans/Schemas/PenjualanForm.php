@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\Mobil;
 use App\Models\Penjualan;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
@@ -89,22 +90,16 @@ class PenjualanForm
                     ->readOnly()
                     ->required(),
 
-                Select::make('metode_pembayaran')
-                    ->label('Metode Pembayaran')
-                    ->options([
-                        'tunai' => 'Tunai',
-                        'cicilan' => 'Kredit',
-                    ])
-                    ->required(),
+                Hidden::make('metode_pembayaran')
+                    ->default('tunai'),
 
                 Select::make('status')
                     ->label('Status Penjualan')
                     ->options([
-                        'menunggu' => 'Belum Lunas',
                         'lunas' => 'Lunas',
                         'dibatalkan' => 'Dibatalkan',
                     ])
-                    ->default('menunggu')
+                    ->default('lunas')
                     ->required(),
 
                 Textarea::make('catatan')

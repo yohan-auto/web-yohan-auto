@@ -10,6 +10,7 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -34,12 +35,103 @@ class AdminPanelProvider extends PanelProvider
             ->colors([
                 'primary' => Color::Amber,
             ])
-            ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
-            ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
+            ->renderHook(
+                PanelsRenderHook::STYLES_AFTER,
+                fn (): string => <<<'HTML'
+                    <style>
+                        /* Background seluruh sidebar */
+                        .fi-sidebar,
+                        .fi-sidebar-header,
+                        .fi-sidebar-nav {
+                            background-color: #b91c1c !important;
+                        }
+
+                        /* Tulisan menu dan grup */
+                        .fi-sidebar .fi-sidebar-item-label,
+                        .fi-sidebar .fi-sidebar-group-label {
+                            color: #ffffff !important;
+                        }
+
+                        /* Ikon menu */
+                        .fi-sidebar .fi-sidebar-item-icon {
+                            color: #ffffff !important;
+                        }
+
+                        /* Tombol menu */
+                        .fi-sidebar .fi-sidebar-item-button {
+                            color: #ffffff !important;
+                            background-color: transparent !important;
+                            border-radius: 8px;
+                        }
+
+                        /* Hover menu */
+                        .fi-sidebar .fi-sidebar-item-button:hover {
+                            background-color: #991b1b !important;
+                            color: #ffffff !important;
+                        }
+
+                        /* Tulisan tetap putih saat hover */
+                        .fi-sidebar .fi-sidebar-item-button:hover .fi-sidebar-item-label {
+                            color: #ffffff !important;
+                        }
+
+                        /* Ikon tetap putih saat hover */
+                        .fi-sidebar .fi-sidebar-item-button:hover .fi-sidebar-item-icon {
+                            color: #ffffff !important;
+                        }
+
+                        /* Background menu aktif */
+                        .fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-button,
+                        .fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button,
+                        .fi-sidebar .fi-sidebar-item-button.fi-active,
+                        .fi-sidebar .fi-sidebar-item-button[aria-current="page"],
+                        .fi-sidebar a[aria-current="page"] {
+                            background-color: #7f1d1d !important;
+                            color: #ffffff !important;
+                        }
+
+                        /* Tulisan menu aktif */
+                        .fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-label,
+                        .fi-sidebar .fi-sidebar-item-button[aria-current="page"] .fi-sidebar-item-label,
+                        .fi-sidebar a[aria-current="page"] .fi-sidebar-item-label {
+                            color: #ffffff !important;
+                        }
+
+                        /* Ikon menu aktif */
+                        .fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-icon,
+                        .fi-sidebar .fi-sidebar-item-button[aria-current="page"] .fi-sidebar-item-icon,
+                        .fi-sidebar a[aria-current="page"] .fi-sidebar-item-icon {
+                            color: #ffffff !important;
+                        }
+
+                        /* Badge menu */
+                        .fi-sidebar .fi-sidebar-item-badge {
+                            background-color: #ffffff !important;
+                            color: #b91c1c !important;
+                        }
+
+                        /* Header sidebar */
+                        .fi-sidebar-header {
+                            border-bottom: 1px solid #dc2626;
+                        }
+                    </style>
+                HTML
+            )
+            ->discoverResources(
+                in: app_path('Filament/Resources'),
+                for: 'App\Filament\Resources'
+            )
+            ->discoverPages(
+                in: app_path('Filament/Pages'),
+                for: 'App\Filament\Pages'
+            )
             ->pages([
                 Dashboard::class,
             ])
-            ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
+            ->discoverWidgets(
+                in: app_path('Filament/Widgets'),
+                for: 'App\Filament\Widgets'
+            )
             ->widgets([
                 AccountWidget::class,
                 FilamentInfoWidget::class,
