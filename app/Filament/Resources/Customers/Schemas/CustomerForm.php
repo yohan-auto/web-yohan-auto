@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\Customers\Schemas;
 
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
 
 class CustomerForm
@@ -18,20 +17,10 @@ class CustomerForm
                     ->maxLength(255),
 
                 TextInput::make('nomor_telepon')
-                    ->label('Nomor Telepon')
+                    ->label('Nomor WhatsApp')
                     ->tel()
                     ->required()
                     ->maxLength(20),
-
-                TextInput::make('email')
-                    ->label('Email')
-                    ->email()
-                    ->maxLength(255),
-
-                Textarea::make('alamat')
-                    ->label('Alamat')
-                    ->rows(3)
-                    ->columnSpanFull(),
             ]);
     }
 }
